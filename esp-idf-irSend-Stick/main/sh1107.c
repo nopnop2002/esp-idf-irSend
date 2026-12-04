@@ -52,7 +52,7 @@ void spi_master_init(SH1107_t * dev)
 		.quadhd_io_num = -1,
 	};
 
-	ret = spi_bus_initialize( HSPI_HOST, &spi_bus_config, 1 );
+	ret = spi_bus_initialize( SPI2_HOST, &spi_bus_config, 1 );
 	ESP_LOGI(tag, "spi_bus_initialize=%d",ret);
 	assert(ret==ESP_OK);
 
@@ -63,7 +63,7 @@ void spi_master_init(SH1107_t * dev)
 	devcfg.queue_size = 1;
 
 	spi_device_handle_t handle;
-	ret = spi_bus_add_device( HSPI_HOST, &devcfg, &handle);
+	ret = spi_bus_add_device( SPI2_HOST, &devcfg, &handle);
 	ESP_LOGI(tag, "spi_bus_add_device=%d",ret);
 	assert(ret==ESP_OK);
 	dev->_SPIHandle = handle;
